@@ -13,6 +13,25 @@ uci set firewall.@zone[1].input='ACCEPT'
 uci add dhcp domain
 uci set "dhcp.@domain[-1].name=time.android.com"
 uci set "dhcp.@domain[-1].ip=203.107.6.88"
+add_dhcp_host() {
+    local mac="$1"
+    local ip="$2"
+    uci add dhcp host
+    uci set "dhcp.@host[-1].mac=$mac"
+    uci set "dhcp.@host[-1].ip=$ip"
+    uci set "dhcp.@host[-1].leasetime=infinite"
+}
+
+add_dhcp_host "50:88:11:BE:43:50" "192.168.99.90"
+add_dhcp_host "50:4F:3B:3E:2C:E4" "192.168.99.91"
+add_dhcp_host "CC:D8:43:71:3A:20" "192.168.99.92"
+add_dhcp_host "58:EA:1F:C3:4B:E8" "192.168.99.93"
+add_dhcp_host "00:E0:66:9B:36:2E" "192.168.99.95"
+add_dhcp_host "d0:11:e5:a1:76:33" "192.168.99.96"
+add_dhcp_host "E4:E3:3D:95:DE:48" "192.168.99.97"
+add_dhcp_host "1C:83:41:31:55:D8" "192.168.99.98"
+add_dhcp_host "0C:BD:75:20:C3:DF" "192.168.99.99"
+uci commit dhcp
 
 # 检查配置文件pppoe-settings是否存在 该文件由build.sh动态生成
 SETTINGS_FILE="/etc/config/pppoe-settings"
