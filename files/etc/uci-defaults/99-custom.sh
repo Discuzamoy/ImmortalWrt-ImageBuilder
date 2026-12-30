@@ -18,7 +18,7 @@ uci set "dhcp.@domain[-1].ip=203.107.6.88"
 uci set dhcp.lan=dhcp
 uci set dhcp.lan.interface='lan'
 uci set dhcp.lan.start='33'
-uci set dhcp.lan.limit='67'
+uci set dhcp.lan.limit='56'
 uci set dhcp.lan.leasetime='12h'
 uci set dhcp.lan.dhcpv4='server'
 add_dhcp_host() {
