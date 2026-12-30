@@ -103,14 +103,14 @@ else
     echo "⚪️ 未选择 luci-app-ssr-plus"
 fi
 # 构建镜像
-echo "$(date '+%Y-%m-%d %H:%M:%S') - Building image with the following packages:"
+echo "$(date '+%Y-%m-%d %H-%M-%S') - Building image with the following packages:"
 echo "$PACKAGES"
 
 make image PROFILE="generic" PACKAGES="$PACKAGES" FILES="/home/build/immortalwrt/files" ROOTFS_PARTSIZE=$PROFILE
 
 if [ $? -ne 0 ]; then
-    echo "$(date '+%Y-%m-%d %H:%M:%S') - Error: Build failed!"
+    echo "$(date '+%Y-%m-%d %H-%M-%S') - Error: Build failed!"
     exit 1
 fi
 
-echo "$(date '+%Y-%m-%d %H:%M:%S') - Build completed successfully."
+echo "$(date '+%Y-%m-%d %H-%M-%S') - Build completed successfully."
